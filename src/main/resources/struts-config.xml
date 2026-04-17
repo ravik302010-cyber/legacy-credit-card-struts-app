@@ -1,0 +1,38 @@
+<struts-config>
+
+    <form-beans>
+        <form-bean name="loginForm"
+                   type="com.bank.card.form.LoginForm"/>
+        <form-bean name="paymentForm"
+                   type="com.bank.card.form.PaymentForm"/>
+    </form-beans>
+
+    <action-mappings>
+
+        <action path="/login"
+                type="com.bank.card.action.LoginAction"
+                name="loginForm"
+                input="/login.jsp">
+            <forward name="success" path="/summary.do"/>
+            <forward name="failure" path="/login.jsp"/>
+        </action>
+
+        <action path="/summary"
+                type="com.bank.card.action.CardSummaryAction">
+            <forward name="success" path="/summary.jsp"/>
+        </action>
+
+        <action path="/payment"
+                type="com.bank.card.action.PaymentAction"
+                name="paymentForm">
+            <forward name="success" path="/summary.jsp"/>
+        </action>
+
+        <action path="/blockCard"
+                type="com.bank.card.action.BlockCardAction">
+            <forward name="success" path="/summary.jsp"/>
+        </action>
+
+    </action-mappings>
+
+</struts-config>
